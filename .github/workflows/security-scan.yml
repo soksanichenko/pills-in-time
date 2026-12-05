@@ -13,4 +13,4 @@ permissions:
 
 jobs:
   scan:
-    uses: soksanichenko/service-repo-template/.github/workflows/security-scan-reusable.yml@6301098faeb26b3e9d865fed6fe6a6d46819ca40 # v1.0.0
+    uses: soksanichenko/service-repo-template/.github/workflows/security-scan-reusable.yml@b26a8d43590c65a134924df12a6f6fe216114d73 # v1.1.0

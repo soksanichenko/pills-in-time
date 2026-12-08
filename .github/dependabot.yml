@@ -5,6 +5,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Hilt reads Kotlin metadata through kotlin-metadata-jvm, which stops at 2.4.0
+    # (hiltJavaCompile fails on 2.5.x). Drop this once Hilt supports Kotlin 2.5.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: ["2.5.x"]
     groups:
       gradle-patch:
         patterns:

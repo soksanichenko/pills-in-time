@@ -7,9 +7,18 @@ updates:
       interval: "weekly"
     # Hilt reads Kotlin metadata through kotlin-metadata-jvm, which stops at 2.4.0
     # (hiltJavaCompile fails on 2.5.x). Drop this once Hilt supports Kotlin 2.5.
+    # Maven range syntax ("2.5.x" is npm syntax and was silently not applied). The
+    # Kotlin version is one shared catalog entry, so every artifact that reads it
+    # must be listed, or the unlisted ones still bump it.
     ignore:
-      - dependency-name: "org.jetbrains.kotlin*"
-        versions: ["2.5.x"]
+      - dependency-name: "org.jetbrains.kotlin:kotlin-gradle-plugin"
+        versions: ["[2.5,)"]
+      - dependency-name: "org.jetbrains.kotlin.android"
+        versions: ["[2.5,)"]
+      - dependency-name: "org.jetbrains.kotlin.plugin.compose"
+        versions: ["[2.5,)"]
+      - dependency-name: "org.jetbrains.kotlin.plugin.serialization"
+        versions: ["[2.5,)"]
     groups:
       gradle-patch:
         patterns:

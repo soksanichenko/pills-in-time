@@ -1,1 +1,2 @@
-- Updated 2 dependencies
+- Use Maven range syntax to hold Kotlin below 2.5 (#28)
+- Updated 5 dependencies
